@@ -281,7 +281,108 @@ Then select it with `/agent`.
 
 ---
 
-## Min 28–30: Wrap-Up & Comparison Summary
+## Fleet Mode: Multi-Model Parallel Execution
+
+**Goal:** See how `/fleet` dispatches the same task to multiple models simultaneously for faster, higher-quality results.
+
+### What Is Fleet Mode?
+
+Fleet mode lets Copilot CLI run sub-agents across **different models in parallel**. Instead of one model doing all the work, you can have Claude Sonnet handle one sub-task while GPT-5 handles another — simultaneously.
+
+Enable it:
+
+```
+/fleet
+```
+
+### Demo: Fix Two Bugs at Once
+
+With fleet mode enabled, try:
+
+> Fix both the case-sensitive search bug in the `list` command AND the off-by-one error in the `diff` command. Work on them in parallel.
+
+**What to notice:**
+- Copilot dispatches two sub-agents concurrently — you can see them with `/tasks`
+- Each sub-agent can use a different model (check with `/model` beforehand)
+- Results come back as both agents finish, and changes are merged
+
+### When Fleet Mode Shines
+
+- **Large refactors** — different agents handle different files simultaneously
+- **Test + implement** — one agent writes tests while another writes implementation
+- **Multi-language** — different models may excel at different languages
+
+```
+/tasks    # view running sub-agents and their status
+```
+
+| Copilot CLI | Claude Code |
+|---|---|
+| `/fleet` for parallel multi-model execution | No multi-model parallel mode |
+| `/tasks` to monitor sub-agents | No sub-agent task viewer |
+| Mix models per sub-task (Sonnet + GPT-5) | Single model per session |
+| Built-in agent orchestration | Manual parallelism only |
+
+---
+
+## WorkIQ: Microsoft 365 Integration
+
+**Goal:** See how the WorkIQ skill connects Copilot CLI to your workplace data — emails, meetings, Teams messages, and documents.
+
+### What Is WorkIQ?
+
+WorkIQ is an MCP-based skill that gives Copilot CLI access to **Microsoft 365 Copilot** data. It bridges the gap between your code and your workplace context.
+
+### Setting It Up
+
+Enable the WorkIQ skill:
+
+```
+/skills
+```
+
+Select **WorkIQ** from the list. You'll need to accept the EULA on first use.
+
+### Demo: From Meeting Notes to Code
+
+Try asking workplace-context questions directly from your terminal:
+
+> What meetings do I have this week that are related to timezone or internationalization work?
+
+Then combine workplace context with coding:
+
+> Check my recent emails about the timezone feature requirements. Based on those requirements, what additional commands should we add to the CLI?
+
+### Demo: Teams → GitHub Issue Pipeline
+
+One of the most powerful patterns — pull context from Teams conversations and turn them into actionable code work:
+
+> What did my team discuss in the last Teams conversation about the timezone project? Create a GitHub issue summarizing the action items.
+
+### Real-World Patterns
+
+| Prompt | What It Does |
+|---|---|
+| "What are Sarah's priorities this week?" | Pulls from emails, calendar, Teams |
+| "Find documents shared about the API redesign" | Searches SharePoint/OneDrive |
+| "What was decided in yesterday's standup?" | Pulls Teams meeting notes |
+| "Who is working on the deployment pipeline?" | Cross-references org data |
+
+**What to notice:**
+- WorkIQ queries M365 Copilot — it searches emails, calendar, Teams, SharePoint, and OneDrive
+- Results come back as structured data that Copilot CLI can act on
+- You can chain WorkIQ queries with GitHub actions (e.g., meeting notes → issue → branch → PR)
+
+| Copilot CLI | Claude Code |
+|---|---|
+| WorkIQ skill for M365 integration | No workplace data integration |
+| `/skills` to manage capabilities | Tool configuration in settings |
+| Email → code pipeline in one session | Requires manual context switching |
+| Org graph and people search | No org awareness |
+
+---
+
+## Wrap-Up & Comparison Summary
 
 ### Key Copilot CLI Commands Cheat Sheet
 
@@ -298,6 +399,8 @@ Then select it with `/agent`.
 | `/share` | Share session as markdown/gist |
 | `/model` | Switch AI model |
 | `/fleet` | Enable parallel sub-agent execution |
+| `/tasks` | View running sub-agents and background tasks |
+| `/skills` | Manage skills (WorkIQ, etc.) |
 | `/context` | View token usage |
 | `/compact` | Compress conversation history |
 | Ctrl+S | Run command while preserving your input |
@@ -313,6 +416,8 @@ Then select it with `/agent`.
 | **Sub-agents** | 4 built-in (Explore, Task, General, Review) | Single agent |
 | **Plan mode** | `/plan` + Shift+Tab | Built-in plan mode |
 | **Autonomous mode** | Autopilot (experimental) | Auto-accept |
+| **Fleet mode** | `/fleet` parallel multi-model execution | No equivalent |
+| **Workplace data** | WorkIQ skill (M365 emails, meetings, Teams) | No workplace integration |
 | **Code review** | `/review` command | No built-in |
 | **Image input** | Alt+V paste | Drag & drop or path reference |
 | **Instruction files** | Multiple locations + cross-tool compat | `CLAUDE.md` |
