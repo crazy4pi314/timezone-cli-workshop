@@ -2,7 +2,7 @@
 
 A hands-on workshop project for learning [GitHub Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli) through debugging and extending a real Python CLI tool.
 
-**Duration:** 30 minutes | **Audience:** Developers experienced with AI coding tools | **Format:** Hands-on
+**Duration:** 30 minutes | **Audience:** Agentic Coding Workshop attendees (Day 2) | **Format:** Hands-on
 
 ## Quick Start
 
