@@ -97,9 +97,7 @@ def list_timezones(search):
     all_zones = pytz.all_timezones_set
 
     if search:
-        # BUG 3: Case-sensitive search — searching "america" won't find
-        # "America/New_York". Should use case-insensitive matching.
-        filtered = sorted(tz for tz in all_zones if search in tz)
+        filtered = sorted(tz for tz in all_zones if search.lower() in tz.lower())
     else:
         filtered = sorted(all_zones)
 
