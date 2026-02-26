@@ -138,7 +138,7 @@ def diff(tz1, tz2):
     # straightforward offset difference.
     offset1 = time1.utcoffset().total_seconds() / 3600
     offset2 = time2.utcoffset().total_seconds() / 3600
-    diff_hours = offset2 - offset1 + 1  # <-- the +1 is the bug
+    diff_hours = offset2 - offset1
 
     table = Table(title="Time Difference")
     table.add_column("Timezone", style="cyan")
