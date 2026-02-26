@@ -65,12 +65,9 @@ def convert(time_str, from_tz, to_tz):
     source_tz = pytz.timezone(from_tz)
     target_tz = pytz.timezone(to_tz)
 
-    # BUG 2: Uses datetime.replace(tzinfo=...) instead of localize().
-    # This silently gives WRONG results for timezones with DST because
-    # replace() doesn't account for DST offsets — it uses LMT (Local Mean Time).
     today = datetime.now().date()
     naive_dt = datetime(today.year, today.month, today.day, hour, minute, second)
-    source_dt = naive_dt.replace(tzinfo=source_tz)
+    source_dt = source_tz.localize(naive_dt)
 
     target_dt = source_dt.astimezone(target_tz)
 
