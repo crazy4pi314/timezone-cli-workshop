@@ -27,10 +27,15 @@ def now(timezone):
         timezone-cli now Europe/London
         timezone-cli now CST
     """
-    # BUG 4: Doesn't handle ambiguous abbreviations like "CST" gracefully.
-    # pytz.timezone("CST") raises UnknownTimeZoneError — no fallback or
-    # helpful message, just a raw traceback.
-    tz = pytz.timezone(timezone)
+    try:
+        tz = pytz.timezone(timezone)
+    except pytz.exceptions.UnknownTimeZoneError:
+        click.echo(
+            f"Error: Timezone '{timezone}' not found. Use a full timezone name "
+            f"like 'US/Central' or 'America/Chicago'. Run 'timezone-cli list' "
+            f"to see all available timezones."
+        )
+        raise SystemExit(1)
     current = datetime.now(tz)
 
     table = Table(title="Current Time")
