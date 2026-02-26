@@ -56,11 +56,16 @@ def convert(time_str, from_tz, to_tz):
         timezone-cli convert 14:30 US/Eastern Europe/London
         timezone-cli convert 09:00:00 Asia/Tokyo US/Pacific
     """
-    # BUG 5: No input validation — passing "banana" as time gives a raw
-    # Python traceback instead of a user-friendly error.
-    parts = time_str.split(":")
-    hour, minute = int(parts[0]), int(parts[1])
-    second = int(parts[2]) if len(parts) > 2 else 0
+    try:
+        parts = time_str.split(":")
+        hour, minute = int(parts[0]), int(parts[1])
+        second = int(parts[2]) if len(parts) > 2 else 0
+    except (ValueError, IndexError):
+        click.echo(
+            f"Error: Invalid time format '{time_str}'. Please use HH:MM or "
+            f"HH:MM:SS format (24-hour). Example: 14:30 or 09:00:00"
+        )
+        raise SystemExit(1)
 
     source_tz = pytz.timezone(from_tz)
     target_tz = pytz.timezone(to_tz)
